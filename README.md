@@ -1,19 +1,13 @@
-# React + Vite
+# IA4 E01 - Llistat i components de tasques
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+He fet la primera versió del gestor de tasques a la branca `ia4/e01-llistat` (sessió S7, per publicar `v0.1.0`).
 
-Currently, two official plugins are available:
+## Què he fet
+- He creat `src/components/tareas.js` amb dades inicials (`id`, `titol`, `descripcio`, `prioritat`, `completada`).
+- He separat la vista en `App.jsx`, `listaTareas.jsx` i `tarea.jsx` passant dades per `props`, fent servir `key={tarea.id}` i calculant el resum (`total`, `pendents`, `completades`) directament de l'array.
+- He afegit el missatge d'estat buit i els estils a `src/styles.css`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Comprovacions
+- He obert l'app en local i es veuen les 3 tasques amb el resum correcte.
+- Sense errors ni avisos de `key` a la consola.
+- He provat passant un array buit i surt el missatge de sense tasques.
