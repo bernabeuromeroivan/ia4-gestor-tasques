@@ -1,36 +1,31 @@
 import { useState } from "react";
 import "./styles.css";
-import { tareas as tareasIniciales } from "./components/tareas";
+import { tareas as init } from "./components/tareas";
 import { ListaTareas } from "./components/listaTareas";
 
 export default function App() {
-  const [tareas, setTareas] = useState(tareasIniciales);
+  const [tareas, setTareas] = useState(init);
 
-  function handleToggle(id) {
-    setTareas((prev) =>
-      prev.map((t) =>
-        t.id === id ? { ...t, completada: !t.completada } : t
-      )
+  const toggle = (id) =>
+    setTareas((p) =>
+      p.map((t) => (t.id === id ? { ...t, completada: !t.completada } : t))
     );
-  }
+
+  const del = (id) => {
+    if (window.confirm("Eliminar?")) {
+      setTareas((p) => p.filter((t) => t.id !== id));
+    }
+  };
 
   const total = tareas.length;
-  const completades = tareas.filter((t) => t.completada).length;
-  const pendents = total - completades;
+  const hechas = tareas.filter((t) => t.completada).length;
 
   return (
     <div className="app">
-      <h1>IA4 - Gestor de Tasques</h1>
-      <div className="layout">
-        <div className="box">
-          <h2>Resum</h2>
-          <p>Total: {total} · Pendents: {pendents} · Completades: {completades}</p>
-        </div>
-        <div className="box">
-          <h2>Llistat de tasques</h2>
-          <ListaTareas tareas={tareas} onToggle={handleToggle} />
-        </div>
-      </div>
+      <p>
+        Total: {total} · Pendents: {total - hechas} · Completades: {hechas}
+      </p>
+      <ListaTareas tareas={tareas} onToggle={toggle} onDelete={del} />
     </div>
   );
 }
