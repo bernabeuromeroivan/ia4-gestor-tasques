@@ -1,12 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-const prioritats = ["baixa", "mitjana", "alta"];
+const PRIORITATS = ["baixa", "mitjana", "alta"];
 
-export function FormularioTarea({ onSave }) {
+export function FormularioTarea({ onSave, tareaEditando, onCancel }) {
   const [titol, setTitol] = useState("");
   const [descripcio, setDescripcio] = useState("");
   const [prioritat, setPrioritat] = useState("mitjana");
   const [errors, setErrors] = useState({});
+
+  useEffect(() => {
+    if (tareaEditando) {
+      setTitol(tareaEditando.titol);
+      setDescripcio(tareaEditando.descripcio);
+      setPrioritat(tareaEditando.prioritat);
+    } else {
+      setTitol("");
+      setDescripcio("");
+      setPrioritat("mitjana");
+    }
+    setErrors({});
+  }, [tareaEditando]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -14,7 +27,7 @@ export function FormularioTarea({ onSave }) {
 
     if (!titol.trim()) errs.titol = "El títol és obligatori.";
     if (!descripcio.trim()) errs.descripcio = "La descripció és obligatòria.";
-    if (!prioritats.includes(prioritat)) errs.prioritat = "Prioritat no vàlida.";
+    if (!PRIORITATS.includes(prioritat)) errs.prioritat = "Prioritat no vàlida.";
 
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
@@ -22,11 +35,11 @@ export function FormularioTarea({ onSave }) {
     }
 
     onSave({
-      id: Date.now(),
+      id: tareaEditando ? tareaEditando.id : Date.now(),
       titol: titol.trim(),
       descripcio: descripcio.trim(),
       prioritat,
-      completada: false,
+      completada: tareaEditando ? tareaEditando.completada : false,
     });
 
     setTitol("");
@@ -37,7 +50,7 @@ export function FormularioTarea({ onSave }) {
 
   return (
     <form onSubmit={handleSubmit} className="box" noValidate>
-      <h2>Nova tasca</h2>
+      <h2>{tareaEditando ? "Editar tasca" : "Nova tasca"}</h2>
 
       <div>
         <label htmlFor="titol">Títol</label>
@@ -79,7 +92,14 @@ export function FormularioTarea({ onSave }) {
         {errors.prioritat && <small id="err-prioritat">{errors.prioritat}</small>}
       </div>
 
-      <button type="submit">Afegir tasca</button>
+      <button type="submit">
+        {tareaEditando ? "Desar canvis" : "Afegir tasca"}
+      </button>
+      {tareaEditando && (
+        <button type="button" onClick={onCancel}>
+          Cancel·lar
+        </button>
+      )}
     </form>
   );
 }
