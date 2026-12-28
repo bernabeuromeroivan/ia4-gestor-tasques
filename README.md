@@ -26,3 +26,17 @@ He afegit les accions de completar/reobrir i eliminar a la branca `ia4/e02-accio
 - He provat completar i reobrir una tasca i el resum s'actualitza bé.
 - He provat eliminar: si cancel·lo no passa res, i si confirmo s'esborra i baixa el total.
 - Funciona amb teclat (`Tab` + `Enter`/`Espai`).
+
+# IA4 E03 - Formulari de tasca: alta i edició
+
+He creat el formulari controlat per crear i editar tasques a la branca `ia4/e03-formulari` (sessió S8, per publicar `v0.3.0`).
+
+## Què he fet
+- He creat `FormularioTarea.jsx` amb camps controlats (`titol`, `descripcio`, `prioritat`), validació amb `trim` i atributs d'accessibilitat (`label`, `aria-invalid`, `aria-describedby`).
+- He reutilitzat el formulari per editar mantenint l'ID original i generant un de nou en l'alta.
+- En canviar de tasca o cancel·lar, `useEffect` reinicia camps i errors sense deixar dades residuals.
+
+## Comprovacions
+- He provat una alta vàlida i una d'invàlida (camps buits i només espais): surten els errors i no es desa fins que està bé.
+- He provat editar una tasca i cancel·lar: no s'apliquen canvis.
+- He provat obrir una altra tasca mentre hi havia errors i es netegen bé.
